@@ -1,0 +1,236 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    user-select: none;
+}
+
+body {
+    background-color: #0d0d0d;
+    color: #fff;
+    font-family: 'Courier New', Courier, monospace;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 10px;
+}
+
+h1 {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+    color: #e50914;
+    text-shadow: 0 0 8px rgba(229, 9, 20, 0.6);
+}
+
+/* Base Camera Container - Mobile First */
+.camera-container {
+    position: relative;
+    width: 100%;
+    max-width: 480px;
+    aspect-ratio: 4 / 3;
+    background: #000;
+    border-radius: 8px;
+    overflow: hidden;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scaleX(-1);
+    z-index: 1;
+}
+
+video.cctv-filter {
+    /* ปรับโทนสีเขียวอมเทา ลดความสว่าง และเพิ่ม Contrast ให้เหมือนกล้อง Night Vision */
+    filter: grayscale(0.5) sepia(0.3) hue-rotate(90deg) saturate(1.2) contrast(1.3) brightness(0.85);
+}
+
+.cctv-texture-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('images/cctv-texture.png');
+    background-size: cover;
+    background-position: center;
+    pointer-events: none;
+    z-index: 2;
+    opacity: 0.85; /* ปรับความเข้มเทกเจอร์ */
+    mix-blend-mode: multiply; /* เปลี่ยนเป็น multiply เพื่อให้โทนเขียวจากภาพเทกเจอร์ซึมเข้ากับวิดีโอ */
+}
+
+#live-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 3;
+}
+
+/* --- CCTV UI Overlay --- */
+.cctv-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    padding: 12px;
+    font-weight: bold;
+    font-size: 1rem;
+    color: #ffffff;
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.8);
+    z-index: 4;
+}
+
+.cctv-top-left {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.rec-dot {
+    width: 10px;
+    height: 10px;
+    background-color: #ff0000;
+    border-radius: 50%;
+    display: inline-block;
+    box-shadow: 0 0 6px #ff0000;
+    animation: blink-animation 1s infinite;
+}
+
+@keyframes blink-animation {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.cctv-top-right {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    text-align: right;
+    display: flex;
+    flex-direction: column;
+    font-size: 0.95rem;
+    line-height: 1.2;
+}
+
+.cctv-bottom-left {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    font-size: 0.95rem;
+}
+
+/* --- 📁 โหมด Case File แนวตั้ง --- */
+.camera-container.portrait-mode {
+    width: 320px;
+    height: 480px;
+    aspect-ratio: 2 / 3;
+}
+
+.camera-container.portrait-mode video {
+    top: 12.2%;
+    left: 4.8%;
+    width: 63.5%;
+    height: 63.8%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.camera-container.portrait-mode #live-canvas {
+    top: 12.2%;
+    left: 4.8%;
+    width: 63.5%;
+    height: 63.8%;
+    z-index: 2;
+}
+
+.camera-container.portrait-mode #overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    z-index: 3;
+    pointer-events: none;
+}
+
+/* Controls UI */
+.controls-container {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.filter-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.btn-mode {
+    padding: 6px 14px;
+    background: #333;
+    color: #fff;
+    border: none;
+    border-radius: 15px;
+    font-size: 0.9rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.btn-mode.active {
+    background: #e50914;
+}
+
+.btn-capture {
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    background: #fff;
+    border: 4px solid #e50914;
+    cursor: pointer;
+    transition: transform 0.1s ease;
+}
+
+.btn-capture:active {
+    transform: scale(0.92);
+}
+
+/* Responsive */
+@media (min-width: 768px) {
+    h1 { font-size: 1.8rem; margin-bottom: 15px; }
+    .camera-container { max-width: 600px; }
+    .camera-container.portrait-mode { width: 360px; height: 540px; }
+    .cctv-overlay { font-size: 1.1rem; }
+    .btn-mode { padding: 8px 20px; font-size: 1rem; }
+    .btn-capture { width: 65px; height: 65px; }
+}
+
+@media (min-width: 1024px) {
+    body { padding: 20px; }
+    .camera-container { max-width: 720px; box-shadow: 0 0 20px rgba(0,0,0,0.8); }
+    .camera-container.portrait-mode { width: 400px; height: 600px; }
+    .controls-container { margin-top: 20px; gap: 15px; }
+    .btn-capture { width: 70px; height: 70px; }
+    .btn-capture:hover { transform: scale(1.08); }
+}

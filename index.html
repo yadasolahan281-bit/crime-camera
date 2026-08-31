@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Crime Camera - CCTV & Case File Filter</title>
+    
+    <link rel="stylesheet" href="style.css">
+    <!-- โหลด face-api จาก vladmandic -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+    <script defer src="script.js"></script>
+</head>
+<body>
+
+    </head>
+<body>
+    <h1>Crime Camera</h1>
+    
+    <!-- แก้ไข class เพื่อกำหนดโหมด -->
+    <div class="camera-container portrait-mode"> <!-- เพิ่ม class portrait-mode -->
+        <video id="video" class="cctv-filter" autoplay playsinline muted></video>
+        <!-- Overlay Texture สำหรับโหมด CCTV -->
+        <div id="cctv-texture" class="cctv-texture-overlay"></div>
+        <canvas id="live-canvas"></canvas>
+        <canvas id="canvas" style="display: none;"></canvas>
+
+        <div class="cctv-overlay">
+            <div class="cctv-top-left">
+                <span class="rec-dot"></span>
+                <span class="rec-text">REC</span>
+            </div>
+            <div class="cctv-top-right">
+                <span id="cctv-time">00:00:00</span>
+                <span id="cctv-date">2026-08-05</span>
+            </div>
+            <div class="cctv-bottom-left">
+                <span>CAMERA 1</span>
+            </div>
+        </div>
+
+        <img id="overlay" class="filter-overlay" src="" alt="" style="display: none;">
+    </div>
+
+    <div class="controls-container">
+        <div class="filter-buttons">
+            <button class="btn-mode active" onclick="switchFilter('cctv')">CCTV</button>
+            <button class="btn-mode" onclick="switchFilter('case')">Case File</button>
+        </div>
+
+        <button id="btn-snap" class="btn-capture" type="button" aria-label="Take Photo"></button>
+    </div>
+
+</body>
+</html>
